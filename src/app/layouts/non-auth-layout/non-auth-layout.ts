@@ -1,7 +1,7 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
 import { RouterLink, RouterOutlet } from '@angular/router';
 
-import { AppSidebar, type SidebarMode } from '../../components/app-sidebar/app-sidebar';
+import { AppSidebar, type SidebarMenuItem, type SidebarMode } from '../../components/app-sidebar/app-sidebar';
 
 
 @Component({
@@ -16,6 +16,114 @@ export class NonAuthLayout {
 
   protected readonly sidebarMode = signal<SidebarMode>('hidden');
   protected readonly isResizing = signal(false);
+
+  protected readonly menuItems: SidebarMenuItem[] = [
+    { id: 'home', label: 'Home', route: '/home' },
+    {
+      id: 'reports',
+      label: 'Reports',
+      children: [
+        {
+          id: 'reports-sales',
+          label: 'Sales',
+          children: [
+            {
+              id: 'reports-sales-region',
+              label: 'By Region',
+              children: [
+                {
+                  id: 'reports-sales-region-apac',
+                  label: 'APAC',
+                  children: [
+                    {
+                      id: 'reports-sales-region-apac-q1',
+                      label: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dignissimos iure reprehenderit in? Illum pariatur perferendis suscipit cumque quibusdam et itaque asperiores ea unde, error corporis excepturi rem nisi vel neque.',
+                      route: '/reports/sales'
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'reports-inventory',
+          label: 'Inventory',
+          children: [
+            {
+              id: 'reports-inventory-warehouses',
+              label: 'Warehouses',
+              children: [
+                {
+                  id: 'reports-inventory-warehouses-west',
+                  label: 'West',
+                  children: [
+                    {
+                      id: 'reports-inventory-warehouses-west-lowstock',
+                      label: 'Low Stock',
+                      route: '/reports/inventory'
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      id: 'settings',
+      label: 'Settings',
+      children: [
+        {
+          id: 'settings-profile',
+          label: 'Profile',
+          children: [
+            {
+              id: 'settings-profile-security',
+              label: 'Security',
+              children: [
+                {
+                  id: 'settings-profile-security-sessions',
+                  label: 'Sessions',
+                  children: [
+                    {
+                      id: 'settings-profile-security-sessions-devices',
+                      label: 'Devices',
+                      route: '/settings/profile'
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          id: 'settings-billing',
+          label: 'Billing',
+          children: [
+            {
+              id: 'settings-billing-plans',
+              label: 'Plans',
+              children: [
+                {
+                  id: 'settings-billing-plans-enterprise',
+                  label: 'Enterprise',
+                  children: [
+                    {
+                      id: 'settings-billing-plans-enterprise-invoices',
+                      label: 'Invoices',
+                      route: '/settings/billing'
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ];
 
   private readonly collapsedWidth = 64;
   private readonly expandedMinWidth = 220;

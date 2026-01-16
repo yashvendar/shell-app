@@ -5,11 +5,17 @@
 
   background: var(--app-surface);
   border-right: 1px solid var(--app-border);
-  overflow: auto;
+  overflow: visible; /* IMPORTANT: allow flyouts to escape */
 
   /* Smooth width animation for hide/show + collapsed/expanded */
   transition: width 200ms cubic-bezier(0.2, 0, 0, 1), opacity 200ms cubic-bezier(0.2, 0, 0, 1);
   will-change: width;
+}
+
+.app-sidebar__scroll {
+  height: 100%;
+  overflow-y: auto;
+  overflow-x: hidden;
 }
 
 .app-sidebar.is-hidden {
@@ -34,46 +40,214 @@
   gap: 0.25rem;
 }
 
-.app-nav__item {
-  width: 100%;
+.menu-row {
+  --level: 0;
   display: flex;
   align-items: center;
-  gap: 0.625rem;
-  padding: 0.625rem 0.75rem;
+  gap: 0.5rem;
   border-radius: 0.75rem;
-  color: inherit;
-  text-decoration: none;
-  border: 1px solid transparent;
+  padding: 0.5rem 0.5rem;
+  padding-left: calc(0.5rem + (var(--level) * 0.75rem));
+  position: relative; /* anchor flyout */
 }
 
-.app-nav__item:hover {
+.menu-row:hover {
   background: rgba(15, 23, 42, 0.04);
 }
 
-.app-nav__item.is-active {
-  background: rgba(59, 130, 246, 0.12);
-  border-color: rgba(59, 130, 246, 0.22);
+.menu-bullet {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.35);
+  flex: 0 0 auto;
 }
 
-.app-nav__item--button {
+.menu-avatar {
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 0.75rem;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 0.85rem;
+  color: rgba(15, 23, 42, 0.8);
+  background: rgba(15, 23, 42, 0.06);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  flex: 0 0 auto;
+}
+
+.menu-link,
+.menu-button {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
   background: transparent;
+  color: inherit;
+  text-decoration: none;
   cursor: pointer;
-  margin: 0.5rem;
+  min-height: 2rem;
 }
 
-.app-nav__label {
+.app-sidebar.is-collapsed .menu-row {
+  padding-left: 0.5rem;
+  justify-content: center;
+}
+
+.app-sidebar.is-collapsed .menu-link,
+.app-sidebar.is-collapsed .menu-button {
+  min-height: 2.25rem;
+  width: 2.25rem;
+  justify-content: center;
+  flex: 0 0 auto;
+}
+
+.flyout-root {
+  position: fixed;
+  z-index: 3000;
+  /* Invisible hover bridge so moving from icon -> panel doesn't close the flyout */
+  padding-left: 12px;
+  margin-left: -12px;
+}
+
+.flyout {
+  position: absolute;
+  top: 0;
+  left: calc(100% + 2px); /* reduce gap to avoid hover breaks */
+  z-index: 2000;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-4px);
+  transition: opacity 160ms ease, transform 160ms ease;
+
+  /* Invisible hover bridge for nested flyouts as well */
+  padding-left: 10px;
+  margin-left: -10px;
+}
+
+.flyout--nested {
+  top: 0;
+  left: calc(100% + 2px);
+}
+
+/* Show nested flyout when hovering the parent item */
+.flyout-item:hover > .flyout,
+.flyout-item:focus-within > .flyout {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateX(0);
+}
+
+.flyout__panel {
+  min-width: 220px;
+  max-width: 320px;
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 0.75rem;
+  box-shadow: var(--app-shadow);
+  padding: 0.25rem;
+}
+
+.flyout__header {
+  padding: 0.5rem 0.75rem;
+  font-weight: 800;
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  margin-bottom: 0.25rem;
+}
+
+.flyout-menu {
+  display: flex;
+  flex-direction: column;
+  gap: 0.125rem;
+}
+
+.flyout-item {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 0.625rem;
+}
+
+.flyout-item:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.flyout-link {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.625rem;
+  min-height: 2.25rem;
+  text-align: left;
+}
+
+.flyout-link.is-active {
+  font-weight: 800;
+  color: #2563eb;
+  background: rgba(37, 99, 235, 0.08);
+}
+
+.flyout-caret {
+  padding-right: 0.5rem;
+  color: rgba(15, 23, 42, 0.6);
+}
+
+.menu-link.is-active {
+  font-weight: 700;
+  color: #2563eb;
+}
+
+.menu-label {
   font-weight: 600;
   white-space: nowrap;
 }
 
-.app-sidebar__spacer {
-  flex: 1 1 auto;
+.menu-caret {
+  width: 2rem;
+  height: 2rem;
+  border: 1px solid transparent;
+  background: transparent;
+  border-radius: 0.75rem;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  flex: 0 0 auto;
 }
 
-.app-sidebar.is-collapsed .app-nav__item,
-.app-sidebar.is-collapsed .app-nav__item--button {
-  justify-content: center;
-  padding: 0.625rem;
+.menu-caret:hover {
+  background: rgba(15, 23, 42, 0.06);
+}
+
+.submenu {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows 200ms cubic-bezier(0.2, 0, 0, 1);
+}
+
+.submenu.is-open {
+  grid-template-rows: 1fr;
+}
+
+.submenu__inner {
+  overflow: hidden;
+}
+
+.submenu.is-open .caret-icon {
+  transform: rotate(90deg);
+}
+
+.caret-icon {
+  transition: transform 200ms cubic-bezier(0.2, 0, 0, 1);
 }
 
 .app-sidebar__resize-handle {
