@@ -21,26 +21,31 @@ export class NonAuthLayout {
   protected readonly isResizing = signal(false);
 
   protected readonly menuItems: SidebarMenuItem[] = [
-    { id: 'home', label: 'Home', route: '/home' },
+    { id: 'home', label: 'Home', route: '/home', iconUrl: '/icons/home.svg' },
     {
       id: 'reports',
       label: 'Reports',
+      iconUrl: '/icons/folder.svg',
       children: [
         {
           id: 'reports-sales',
           label: 'Sales',
+          iconUrl: '/icons/folder.svg',
           children: [
             {
               id: 'reports-sales-region',
               label: 'By Region',
+              iconUrl: '/icons/folder.svg',
               children: [
                 {
                   id: 'reports-sales-region-apac',
                   label: 'APAC',
+                  iconUrl: '/icons/folder.svg',
                   children: [
                     {
                       id: 'reports-sales-region-apac-q1',
                       label: 'Lorem ipsum dolor sit amet, consectetur adipisicing elit. Dignissimos iure reprehenderit in? Illum pariatur perferendis suscipit cumque quibusdam et itaque asperiores ea unde, error corporis excepturi rem nisi vel neque.',
+                      iconUrl: '/icons/file.svg',
                       route: '/reports/sales'
                     }
                   ]
@@ -52,18 +57,22 @@ export class NonAuthLayout {
         {
           id: 'reports-inventory',
           label: 'Inventory',
+          iconUrl: '/icons/folder.svg',
           children: [
             {
               id: 'reports-inventory-warehouses',
               label: 'Warehouses',
+              iconUrl: '/icons/folder.svg',
               children: [
                 {
                   id: 'reports-inventory-warehouses-west',
                   label: 'West',
+                  iconUrl: '/icons/folder.svg',
                   children: [
                     {
                       id: 'reports-inventory-warehouses-west-lowstock',
                       label: 'Low Stock',
+                      iconUrl: '/icons/file.svg',
                       route: '/reports/inventory'
                     }
                   ]
@@ -77,22 +86,27 @@ export class NonAuthLayout {
     {
       id: 'settings',
       label: 'Settings',
+      iconUrl: '/icons/folder.svg',
       children: [
         {
           id: 'settings-profile',
           label: 'Profile',
+          iconUrl: '/icons/folder.svg',
           children: [
             {
               id: 'settings-profile-security',
               label: 'Security',
+              iconUrl: '/icons/folder.svg',
               children: [
                 {
                   id: 'settings-profile-security-sessions',
                   label: 'Sessions',
+                  iconUrl: '/icons/folder.svg',
                   children: [
                     {
                       id: 'settings-profile-security-sessions-devices',
                       label: 'Devices',
+                      iconUrl: '/icons/file.svg',
                       route: '/settings/profile'
                     }
                   ]
@@ -104,18 +118,22 @@ export class NonAuthLayout {
         {
           id: 'settings-billing',
           label: 'Billing',
+          iconUrl: '/icons/folder.svg',
           children: [
             {
               id: 'settings-billing-plans',
               label: 'Plans',
+              iconUrl: '/icons/folder.svg',
               children: [
                 {
                   id: 'settings-billing-plans-enterprise',
                   label: 'Enterprise',
+                  iconUrl: '/icons/folder.svg',
                   children: [
                     {
                       id: 'settings-billing-plans-enterprise-invoices',
                       label: 'Invoices',
+                      iconUrl: '/icons/file.svg',
                       route: '/settings/billing'
                     }
                   ]

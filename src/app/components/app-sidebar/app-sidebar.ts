@@ -8,6 +8,7 @@ export type SidebarMenuItem = {
   id: string;
   label: string;
   route?: string;
+  iconUrl?: string;
   children?: SidebarMenuItem[];
 };
 

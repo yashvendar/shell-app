@@ -42,15 +42,27 @@
             [routerLinkActiveOptions]="{ exact: true }"
             [attr.aria-label]="item.label"
           >
-            <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+            @if (item.iconUrl) {
+              <img class="menu-icon-img" [src]="item.iconUrl" alt="" aria-hidden="true" />
+            } @else {
+              <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+            }
           </a>
         } @else {
           <button type="button" class="menu-collapsed-btn" [attr.aria-label]="item.label">
-            <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+            @if (item.iconUrl) {
+              <img class="menu-icon-img" [src]="item.iconUrl" alt="" aria-hidden="true" />
+            } @else {
+              <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+            }
           </button>
         }
       } @else {
-        <span class="menu-bullet" aria-hidden="true"></span>
+        @if (item.iconUrl) {
+          <img class="menu-icon-img" [src]="item.iconUrl" alt="" aria-hidden="true" />
+        } @else {
+          <span class="menu-bullet" aria-hidden="true"></span>
+        }
 
         @if (item.route && !item.children?.length) {
           <a class="menu-link" [routerLink]="item.route" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
@@ -131,10 +143,16 @@
       <div class="flyout-item">
         @if (child.route && !child.children?.length) {
           <a class="flyout-link" [routerLink]="child.route" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
+            @if (child.iconUrl) {
+              <img class="flyout-icon-img" [src]="child.iconUrl" alt="" aria-hidden="true" />
+            }
             <span class="flyout-label">{{ child.label }}</span>
           </a>
         } @else {
           <button type="button" class="flyout-link" (click)="child.children?.length ? toggleOpen(child.id) : null">
+            @if (child.iconUrl) {
+              <img class="flyout-icon-img" [src]="child.iconUrl" alt="" aria-hidden="true" />
+            }
             <span class="flyout-label">{{ child.label }}</span>
           </button>
         }

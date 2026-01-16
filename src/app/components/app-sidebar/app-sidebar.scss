@@ -77,6 +77,14 @@
   flex: 0 0 auto;
 }
 
+.menu-icon-img {
+  width: 1.25rem;
+  height: 1.25rem;
+  object-fit: contain;
+  color: currentColor;
+  filter: none;
+}
+
 .menu-link,
 .menu-button {
   flex: 1 1 auto;
@@ -111,6 +119,11 @@
   cursor: pointer;
   text-decoration: none;
   color: inherit;
+}
+
+.menu-collapsed-btn .menu-icon-img {
+  width: 1.5rem;
+  height: 1.5rem;
 }
 
 .menu-collapsed-btn:hover {
@@ -207,6 +220,13 @@
   border-radius: 0.625rem;
   min-height: 2.25rem;
   text-align: left;
+}
+
+.flyout-icon-img {
+  width: 1.125rem;
+  height: 1.125rem;
+  object-fit: contain;
+  flex: 0 0 auto;
 }
 
 .flyout-link.is-active {
