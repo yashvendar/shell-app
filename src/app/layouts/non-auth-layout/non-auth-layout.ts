@@ -1,7 +1,8 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterLink, RouterOutlet } from '@angular/router';
 
 import { AppSidebar, type SidebarMenuItem, type SidebarMode } from '../../components/app-sidebar/app-sidebar';
+import { ThemeService } from '../../services/theme.service';
 
 
 @Component({
@@ -12,6 +13,8 @@ import { AppSidebar, type SidebarMenuItem, type SidebarMode } from '../../compon
 })
 export class NonAuthLayout {
   private readonly destroyRef = inject(DestroyRef);
+  private readonly router = inject(Router);
+  protected readonly theme = inject(ThemeService);
   private resizeCleanup: (() => void) | null = null;
 
   protected readonly sidebarMode = signal<SidebarMode>('hidden');
@@ -124,6 +127,73 @@ export class NonAuthLayout {
       ]
     }
   ];
+
+  // ---- Global search (search leaf routes) ----
+  protected readonly searchQuery = signal('');
+  protected readonly searchOpen = signal(false);
+  protected readonly searchActiveIndex = signal(0);
+
+  private readonly menuLeaves = computed(() => {
+    const out: Array<{ id: string; labelPath: string; route: string }> = [];
+
+    const walk = (items: SidebarMenuItem[], prefix: string[]) => {
+      for (const it of items) {
+        const nextPrefix = [...prefix, it.label];
+        if (it.children?.length) {
+          walk(it.children, nextPrefix);
+        } else if (it.route) {
+          out.push({ id: it.id, labelPath: nextPrefix.join(' / '), route: it.route });
+        }
+      }
+    };
+
+    walk(this.menuItems, []);
+    return out;
+  });
+
+  protected readonly searchResults = computed(() => {
+    const q = this.searchQuery().trim().toLowerCase();
+    if (!q) return [];
+    return this.menuLeaves()
+      .filter((x) => x.labelPath.toLowerCase().includes(q))
+      .slice(0, 8);
+  });
+
+  protected onSearchFocus() {
+    this.searchOpen.set(true);
+    this.searchActiveIndex.set(0);
+  }
+
+  protected onSearchBlur() {
+    // Delay close so clicks can register.
+    window.setTimeout(() => this.searchOpen.set(false), 120);
+  }
+
+  protected onSearchKeyDown(ev: KeyboardEvent) {
+    const results = this.searchResults();
+    if (ev.key === 'Escape') {
+      this.searchOpen.set(false);
+      return;
+    }
+    if (!results.length) return;
+
+    if (ev.key === 'ArrowDown') {
+      ev.preventDefault();
+      this.searchActiveIndex.set((this.searchActiveIndex() + 1) % results.length);
+    } else if (ev.key === 'ArrowUp') {
+      ev.preventDefault();
+      this.searchActiveIndex.set((this.searchActiveIndex() - 1 + results.length) % results.length);
+    } else if (ev.key === 'Enter') {
+      ev.preventDefault();
+      const hit = results[this.searchActiveIndex()] ?? results[0];
+      if (hit) this.navigateTo(hit.route);
+    }
+  }
+
+  protected navigateTo(route: string) {
+    this.router.navigateByUrl(route);
+    this.searchOpen.set(false);
+  }
 
   private readonly collapsedWidth = 64;
   private readonly expandedMinWidth = 220;

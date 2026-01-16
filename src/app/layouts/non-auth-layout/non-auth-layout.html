@@ -54,6 +54,66 @@
   </div>
 
   <div class="app-topbar__right">
+    <div class="topbar-search">
+      <input
+        class="topbar-search__input"
+        type="search"
+        placeholder="Search…"
+        [value]="searchQuery()"
+        (input)="searchQuery.set(($any($event.target).value ?? '').toString())"
+        (focus)="onSearchFocus()"
+        (blur)="onSearchBlur()"
+        (keydown)="onSearchKeyDown($event)"
+        aria-label="Global search"
+      />
+
+      @if (searchOpen() && searchResults().length) {
+        <div class="topbar-search__dropdown" role="listbox">
+          @for (item of searchResults(); track item.id; let idx = $index) {
+            <button
+              type="button"
+              class="topbar-search__item"
+              [class.is-active]="idx === searchActiveIndex()"
+              (mousedown)="$event.preventDefault(); navigateTo(item.route)"
+            >
+              <span class="topbar-search__label">{{ item.labelPath }}</span>
+            </button>
+          }
+        </div>
+      }
+    </div>
+
+    <button type="button" class="app-icon-btn" (click)="theme.toggle()" aria-label="Toggle theme">
+      @if (theme.theme() === 'dark') {
+        <svg class="app-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      } @else {
+        <svg class="app-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      }
+    </button>
+
     <a class="app-topbar__link" routerLink="/login">Login</a>
   </div>
 </header>

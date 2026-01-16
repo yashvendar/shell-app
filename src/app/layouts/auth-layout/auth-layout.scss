@@ -1,5 +1,7 @@
 .auth-shell {
-  width: 100dvw;
-  height: 100dvh;
+  /* Avoid 100vw/100dvw to prevent horizontal scrollbar (scrollbar width counts in vw). */
+  width: 100%;
+  min-height: 100dvh;
+  overflow-x: hidden;
 }
 

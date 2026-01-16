@@ -1,6 +1,10 @@
 .login {
   height: 100dvh;
   padding: 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto; /* if form grows later, scroll inside instead of body */
 }
 
 .login-card {
@@ -18,14 +22,14 @@
   padding: 0.5rem 0.75rem;
   border-radius: 0.75rem;
   border: 1px solid var(--app-border);
-  background: #fff;
+  background: var(--app-surface-2);
 }
 
 .back-link:hover {
-  background: rgba(15, 23, 42, 0.04);
+  background: color-mix(in srgb, var(--app-surface-2) 80%, var(--app-text) 20%);
 }
 
 .text-600 {
-  color: rgba(15, 23, 42, 0.6);
+  color: var(--app-text-muted);
 }
 

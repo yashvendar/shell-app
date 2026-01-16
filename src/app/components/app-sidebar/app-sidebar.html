@@ -34,29 +34,39 @@
       (mouseleave)="scheduleFlyoutClose()"
     >
       @if (isCollapsed) {
-        <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+        @if (item.route && !item.children?.length) {
+          <a
+            class="menu-collapsed-btn"
+            [routerLink]="item.route"
+            routerLinkActive="is-active"
+            [routerLinkActiveOptions]="{ exact: true }"
+            [attr.aria-label]="item.label"
+          >
+            <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+          </a>
+        } @else {
+          <button type="button" class="menu-collapsed-btn" [attr.aria-label]="item.label">
+            <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
+          </button>
+        }
       } @else {
         <span class="menu-bullet" aria-hidden="true"></span>
-      }
 
-      @if (item.route && !item.children?.length) {
-        <a class="menu-link" [routerLink]="item.route" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
-          @if (!isCollapsed) {
+        @if (item.route && !item.children?.length) {
+          <a class="menu-link" [routerLink]="item.route" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
             <span class="menu-label">{{ item.label }}</span>
-          }
-        </a>
-      } @else {
-        <button
-          type="button"
-          class="menu-button"
-          (click)="item.children?.length ? toggleOpen(item.id) : null"
-          [attr.aria-expanded]="item.children?.length ? isOpen(item.id) : null"
-          [attr.aria-controls]="item.children?.length ? 'submenu-' + item.id : null"
-        >
-          @if (!isCollapsed) {
+          </a>
+        } @else {
+          <button
+            type="button"
+            class="menu-button"
+            (click)="item.children?.length ? toggleOpen(item.id) : null"
+            [attr.aria-expanded]="item.children?.length ? isOpen(item.id) : null"
+            [attr.aria-controls]="item.children?.length ? 'submenu-' + item.id : null"
+          >
             <span class="menu-label">{{ item.label }}</span>
-          }
-        </button>
+          </button>
+        }
       }
 
       @if (item.children?.length && !isCollapsed) {
