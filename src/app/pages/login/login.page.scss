@@ -1,0 +1,31 @@
+.login {
+  height: 100dvh;
+  padding: 1rem;
+}
+
+.login-card {
+  background: var(--app-surface);
+  border: 1px solid var(--app-border);
+  border-radius: 1rem;
+  box-shadow: var(--app-shadow);
+}
+
+.back-link {
+  display: inline-block;
+  text-decoration: none;
+  font-weight: 600;
+  color: inherit;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.75rem;
+  border: 1px solid var(--app-border);
+  background: #fff;
+}
+
+.back-link:hover {
+  background: rgba(15, 23, 42, 0.04);
+}
+
+.text-600 {
+  color: rgba(15, 23, 42, 0.6);
+}
+

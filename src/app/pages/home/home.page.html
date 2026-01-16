@@ -1,0 +1,18 @@
+<div class="home h-full" style="background-color: red;">
+  <h2 class="m-0">Home</h2>
+  <p class="mt-2 mb-0 text-600">
+    This page is rendered inside the non-auth layout. Scroll this content and the topbar will stay fixed.
+  </p>
+
+  <div class="mt-4 grid">
+    @for (i of [1, 2, 3, 4]; track i) {
+      <div class="col-12 md:col-6 lg:col-4">
+        <div class="card p-3">
+          <div class="font-semibold">Card {{ i }}</div>
+          <div class="text-600 mt-2">Placeholder content to demonstrate scrolling.</div>
+        </div>
+      </div>
+    }
+  </div>
+</div>
+
