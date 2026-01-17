@@ -1,13 +1,14 @@
 import { Component, DestroyRef, computed, inject, signal } from '@angular/core';
-import { Router, RouterLink, RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 
 import { AppSidebar, type SidebarMenuItem, type SidebarMode } from '../../components/app-sidebar/app-sidebar';
+import { AppTopbar } from '../../components/app-topbar/app-topbar';
 import { ThemeService } from '../../services/theme.service';
 
 
 @Component({
   selector: 'app-non-auth-layout',
-  imports: [RouterOutlet, RouterLink, AppSidebar],
+  imports: [RouterOutlet, AppSidebar, AppTopbar],
   templateUrl: './non-auth-layout.html',
   styleUrl: './non-auth-layout.scss'
 })

@@ -1,6 +1,7 @@
 import { NgClass, NgTemplateOutlet } from '@angular/common';
 import { Component, EventEmitter, Input, Output, computed, signal } from '@angular/core';
 import { RouterLink, RouterLinkActive } from '@angular/router';
+import type { AppTheme } from '../../services/theme.service';
 
 export type SidebarMode = 'hidden' | 'collapsed' | 'expanded';
 
@@ -25,7 +26,11 @@ export class AppSidebar {
 
   @Input() items: SidebarMenuItem[] = [];
 
+  @Input() theme: AppTheme = 'light';
+
   @Output() resizeStart = new EventEmitter<PointerEvent>();
+  @Output() toggleTheme = new EventEmitter<void>();
+  @Output() toggleExpandCollapse = new EventEmitter<void>();
 
   protected readonly openById = new Map<string, boolean>();
 
@@ -102,6 +107,14 @@ export class AppSidebar {
 
   protected onResizePointerDown(ev: PointerEvent) {
     this.resizeStart.emit(ev);
+  }
+
+  protected onToggleTheme() {
+    this.toggleTheme.emit();
+  }
+
+  protected onToggleExpandCollapse() {
+    this.toggleExpandCollapse.emit();
   }
 }
 

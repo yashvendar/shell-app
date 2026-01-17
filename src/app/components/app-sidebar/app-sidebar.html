@@ -20,6 +20,75 @@
     </nav>
   </div>
 
+  <div class="app-sidebar__footer" role="contentinfo">
+    <button type="button" class="sidebar-footer-btn" (click)="onToggleTheme()" aria-label="Toggle theme">
+      @if (theme === 'dark') {
+        <svg class="app-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+          <path
+            d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      } @else {
+        <svg class="app-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79Z"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          />
+        </svg>
+      }
+
+      @if (!isCollapsed) {
+        <span class="sidebar-footer-label">{{ theme === 'dark' ? 'Light mode' : 'Dark mode' }}</span>
+      }
+    </button>
+
+    <button
+      type="button"
+      class="sidebar-footer-btn sidebar-footer-btn--right"
+      (click)="onToggleExpandCollapse()"
+      [disabled]="isHidden"
+      aria-label="Toggle sidebar collapsed/expanded"
+    >
+      @if (isExpanded) {
+        <svg class="app-icon" width="16" height="16" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M8.9 11.9L4.2 7l4.7-4.9c.2-.2.2-.5 0-.7-.2-.2-.5-.2-.7 0L3 6.6c-.2.2-.2.5 0 .7l5.2 5.2c.2.2.5.2.7 0 .2-.2.2-.5 0-.7Z"
+            fill="currentColor"
+          />
+          <path
+            d="M12.1 11.9L7.4 7l4.7-4.9c.2-.2.2-.5 0-.7-.2-.2-.5-.2-.7 0L6.2 6.6c-.2.2-.2.5 0 .7l5.2 5.2c.2.2.5.2.7 0 .2-.2.2-.5 0-.7Z"
+            fill="currentColor"
+          />
+        </svg>
+      } @else {
+        <svg class="app-icon" width="16" height="16" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path
+            d="M5.1 11.9c-.2-.2-.2-.5 0-.7L9.8 7 5.1 2.1c-.2-.2-.2-.5 0-.7.2-.2.5-.2.7 0L11 6.6c.2.2.2.5 0 .7l-5.2 5.2c-.2.2-.5.2-.7 0Z"
+            fill="currentColor"
+          />
+          <path
+            d="M1.9 11.9c-.2-.2-.2-.5 0-.7L6.6 7 1.9 2.1c-.2-.2-.2-.5 0-.7.2-.2.5-.2.7 0L7.8 6.6c.2.2.2.5 0 .7l-5.2 5.2c-.2.2-.5.2-.7 0Z"
+            fill="currentColor"
+          />
+        </svg>
+      }
+    </button>
+  </div>
+
   @if (isExpanded) {
     <div class="app-sidebar__resize-handle" (pointerdown)="onResizePointerDown($event)" aria-hidden="true"></div>
   }
@@ -43,7 +112,12 @@
             [attr.aria-label]="item.label"
           >
             @if (item.iconUrl) {
-              <img class="menu-icon-img" [src]="item.iconUrl" alt="" aria-hidden="true" />
+              <span
+                class="menu-icon"
+                [style.maskImage]="'url(' + item.iconUrl + ')'"
+                [style.webkitMaskImage]="'url(' + item.iconUrl + ')'"
+                aria-hidden="true"
+              ></span>
             } @else {
               <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
             }
@@ -51,7 +125,12 @@
         } @else {
           <button type="button" class="menu-collapsed-btn" [attr.aria-label]="item.label">
             @if (item.iconUrl) {
-              <img class="menu-icon-img" [src]="item.iconUrl" alt="" aria-hidden="true" />
+              <span
+                class="menu-icon"
+                [style.maskImage]="'url(' + item.iconUrl + ')'"
+                [style.webkitMaskImage]="'url(' + item.iconUrl + ')'"
+                aria-hidden="true"
+              ></span>
             } @else {
               <span class="menu-avatar" aria-hidden="true">{{ initial(item.label) }}</span>
             }
@@ -59,7 +138,12 @@
         }
       } @else {
         @if (item.iconUrl) {
-          <img class="menu-icon-img" [src]="item.iconUrl" alt="" aria-hidden="true" />
+          <span
+            class="menu-icon"
+            [style.maskImage]="'url(' + item.iconUrl + ')'"
+            [style.webkitMaskImage]="'url(' + item.iconUrl + ')'"
+            aria-hidden="true"
+          ></span>
         } @else {
           <span class="menu-bullet" aria-hidden="true"></span>
         }
@@ -144,14 +228,24 @@
         @if (child.route && !child.children?.length) {
           <a class="flyout-link" [routerLink]="child.route" routerLinkActive="is-active" [routerLinkActiveOptions]="{ exact: true }">
             @if (child.iconUrl) {
-              <img class="flyout-icon-img" [src]="child.iconUrl" alt="" aria-hidden="true" />
+              <span
+                class="flyout-icon"
+                [style.maskImage]="'url(' + child.iconUrl + ')'"
+                [style.webkitMaskImage]="'url(' + child.iconUrl + ')'"
+                aria-hidden="true"
+              ></span>
             }
             <span class="flyout-label">{{ child.label }}</span>
           </a>
         } @else {
           <button type="button" class="flyout-link" (click)="child.children?.length ? toggleOpen(child.id) : null">
             @if (child.iconUrl) {
-              <img class="flyout-icon-img" [src]="child.iconUrl" alt="" aria-hidden="true" />
+              <span
+                class="flyout-icon"
+                [style.maskImage]="'url(' + child.iconUrl + ')'"
+                [style.webkitMaskImage]="'url(' + child.iconUrl + ')'"
+                aria-hidden="true"
+              ></span>
             }
             <span class="flyout-label">{{ child.label }}</span>
           </button>
