@@ -372,7 +372,9 @@
   overflow: hidden;
 }
 
-.submenu.is-open .caret-icon {
+/* Rotate the caret icon when the item is open.
+   Note: the caret button lives inside `.menu-row` (not inside `.submenu`). */
+.menu-row.is-open .caret-icon {
   transform: rotate(90deg);
 }
 

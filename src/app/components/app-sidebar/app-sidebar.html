@@ -99,6 +99,7 @@
     <div
       class="menu-row"
       [style.--level]="level"
+      [ngClass]="{ 'is-open': !!item.children?.length && isOpen(item.id) }"
       (mouseenter)="onCollapsedItemEnter(item, $event)"
       (mouseleave)="scheduleFlyoutClose()"
     >
