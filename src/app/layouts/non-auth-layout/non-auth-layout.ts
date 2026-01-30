@@ -240,7 +240,13 @@ export class NonAuthLayout {
 
   protected toggleSidebarVisible() {
     const mode = this.sidebarMode();
-    this.sidebarMode.set(mode === 'hidden' ? 'collapsed' : 'hidden');
+    // Always open in expanded mode when showing from hidden state
+    if (mode === 'hidden') {
+      this.sidebarMode.set('expanded');
+      this.ensureExpandedWidthInRange();
+    } else {
+      this.sidebarMode.set('hidden');
+    }
   }
 
   protected toggleSidebarExpand() {
@@ -250,9 +256,18 @@ export class NonAuthLayout {
       this.ensureExpandedWidthInRange();
       return;
     }
+    // On mobile, don't allow collapsing
+    if (this.isMobile()) {
+      return;
+    }
     this.sidebarMode.set(mode === 'expanded' ? 'collapsed' : 'expanded');
     if (this.sidebarMode() === 'expanded') this.ensureExpandedWidthInRange();
   }
+
+  private isMobile(): boolean {
+    return window.innerWidth <= 768;
+  }
+
 
   private ensureExpandedWidthInRange() {
     const maxWidth = Math.floor(window.innerWidth * 0.6);

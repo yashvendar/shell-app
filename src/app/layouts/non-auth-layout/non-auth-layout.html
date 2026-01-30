@@ -1,34 +1,19 @@
-<app-topbar
-  title="Shell App"
-  [sidebarVisible]="isSidebarVisible()"
-  [searchQuery]="searchQuery()"
-  [searchOpen]="searchOpen()"
-  [searchActiveIndex]="searchActiveIndex()"
-  [searchResults]="searchResults()"
-  (toggleSidebar)="toggleSidebarVisible()"
-  (searchQueryChange)="searchQuery.set($event)"
-  (searchFocus)="onSearchFocus()"
-  (searchBlur)="onSearchBlur()"
-  (searchKeydown)="onSearchKeyDown($event)"
-  (selectSearchResult)="navigateTo($event)"
-/>
+<app-topbar title="Shell App" [sidebarVisible]="isSidebarVisible()" [searchQuery]="searchQuery()"
+  [searchOpen]="searchOpen()" [searchActiveIndex]="searchActiveIndex()" [searchResults]="searchResults()"
+  (toggleSidebar)="toggleSidebarVisible()" (searchQueryChange)="searchQuery.set($event)" (searchFocus)="onSearchFocus()"
+  (searchBlur)="onSearchBlur()" (searchKeydown)="onSearchKeyDown($event)" (selectSearchResult)="navigateTo($event)" />
 
-<div class="app-shell" [style.paddingTop]="'var(--app-topbar-height)'">
-  <div class="app-shell__body" [style.height]="'calc(100dvh - var(--app-topbar-height))'">
-    <app-sidebar
-      [mode]="sidebarMode()"
-      [widthPx]="sidebarWidth()"
-      [isResizing]="isResizing()"
-      [items]="menuItems"
-      [theme]="theme.theme()"
-      (toggleTheme)="theme.toggle()"
-      (toggleExpandCollapse)="toggleSidebarExpand()"
-      (resizeStart)="startResize($event)"
-    />
+<div class="app-shell">
+  <div class="app-shell__body">
+    <!-- Backdrop for mobile -->
+    <div class="sidebar-backdrop" [class.is-visible]="isSidebarVisible()" (click)="toggleSidebarVisible()"></div>
+
+    <app-sidebar [mode]="sidebarMode()" [widthPx]="sidebarWidth()" [isResizing]="isResizing()" [items]="menuItems"
+      [theme]="theme.theme()" (toggleTheme)="theme.toggle()" (toggleExpandCollapse)="toggleSidebarExpand()"
+      (resizeStart)="startResize($event)" />
 
     <main class="app-content" role="main">
       <router-outlet />
     </main>
   </div>
 </div>
-
